@@ -2,5 +2,5 @@ import { listarJogos as listarJogosDoService } from '../services/jogos.service.j
 
 export function listarJogos(req, res) {
     const jogos = listarJogosDoService();
-    res.json(jogos);
+    res.status(200).json(jogos);
 };
