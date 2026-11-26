@@ -1,3 +1,6 @@
+import { listarJogos as listarJogosDoService } from '../services/jogos.service.js';
+
 export function listarJogos(req, res) {
-    res.json([])
+    const jogos = listarJogosDoService();
+    res.json(jogos);
 };
