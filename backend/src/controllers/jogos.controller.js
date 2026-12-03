@@ -10,5 +10,9 @@ export const jogosController = {
         const resultado = jogosService.criar(req.body); // req.body vai trazer os dados que o cliente enviou
         res.status(201).json({ id: resultado.lastInsertRowid });
     },
-
+    
+    buscarPorId(req, res) {
+        const jogo = jogosService.buscarPorId(req.params.id);
+        res.status(200).json(jogo);
+    },
 };

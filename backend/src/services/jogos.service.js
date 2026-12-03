@@ -1,4 +1,4 @@
-import { ErroDeValidacao } from '../erros/erros.js';
+import { ErroDeValidacao, ErroNaoEncontrado } from '../erros/erros.js';
 import { jogosRepository } from '../repositories/jogos.repository.js';
 
 // Chama o repositório e devolve a lista
@@ -26,6 +26,23 @@ export const jogosService = {
         plataforma: plataforma.trim(),
         criado_em,
         });
+    },
+
+    buscarPorId(id) {
+        const idNumero = Number(id);
+
+        if (!Number.isSafeInteger(idNumero) || idNumero <= 0) {
+            throw new ErroDeValidacao("Informe um ID inteiro positivo.");
+        }
+
+        const jogo = jogosRepository.buscarPorId(idNumero);
+
+        if (!jogo) {
+            throw new ErroNaoEncontrado("Jogo não encontrado.");
+        }
+
+    return jogo;
+
     },
 };
 

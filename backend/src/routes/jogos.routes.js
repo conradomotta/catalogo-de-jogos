@@ -5,5 +5,6 @@ const router = Router();
 
 router.get('/', jogosController.listar);
 router.post('/', jogosController.criar);
+router.get('/:id', jogosController.buscarPorId);
 
 export default router;

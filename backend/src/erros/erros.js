@@ -11,3 +11,10 @@ export class ErroDeValidacao extends ErroDaAplicacao {
         super(mensagem, 400);
     }
 }
+
+export class ErroNaoEncontrado extends ErroDaAplicacao {
+    constructor(mensagem) {
+        super(mensagem, 404);
+    }
+}
+
