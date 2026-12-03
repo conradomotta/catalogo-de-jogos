@@ -5,4 +5,10 @@ export const jogosController = {
         const jogos = jogosService.listar(); // O controller recebe a lista.
         res.status(200).json(jogos);          // O navegador recebe o JSON.
     },
+    
+    criar(req, res) {
+        const resultado = jogosService.criar(req.body); // req.body vai trazer os dados que o cliente enviou
+        res.status(201).json({ id: resultado.lastInsertRowid });
+    },
+
 };

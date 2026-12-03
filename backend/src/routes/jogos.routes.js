@@ -4,5 +4,6 @@ import { jogosController } from '../controllers/jogos.controller.js';
 const router = Router();
 
 router.get('/', jogosController.listar);
+router.post('/', jogosController.criar);
 
 export default router;

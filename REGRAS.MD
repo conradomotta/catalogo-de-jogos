@@ -17,7 +17,7 @@ Construir o projeto final do Módulo 1 da FPA Labs e aprender a explicar as deci
 
 - Explique o motivo de cada arquivo e camada antes de escrever código. Use analogias simples e explique os blocos principais linha por linha. Trabalhe um arquivo ou camada por vez e aguarde a confirmação e o teste local do aluno antes de avançar.
 - A API usa `/jogos`, ES Modules com `"type": "module"` e extensão `.js` nos imports relativos. Siga routes → controller → service → repository → SQLite. O service aplica regras de negócio e lança erros, sem acesso a `res.status()`.
-- Use placeholders `?` para valores no SQL e preserve o `id` no PATCH. Use `ErroDaAplicacao`, `ErroDeValidacao` e `ErroNaoEncontrado`, com middleware global de erro de quatro parâmetros. O script `npm run popular` deve usar jogos reais e ser idempotente.
+- Use placeholders `?` para valores no SQL e use `PUT /jogos/:id` para atualizar todos os campos editáveis do jogo e preserve o `id`. Use `ErroDaAplicacao`, `ErroDeValidacao` e `ErroNaoEncontrado`, com middleware global de erro de quatro parâmetros. O script `npm run popular` deve usar jogos reais e ser idempotente.
 - No React, use pelo menos três componentes próprios com menos de 150 linhas cada e estado imutável. Centralize as chamadas HTTP em `frontend/src/services/api.js`. Trate explicitamente carregamento, erro e sucesso.
 - Configure `.gitignore` desde o início para `.env`, `*.db` e `node_modules/`. Versione os modelos `.env.example` sem segredos. Construa o README desde o início e faça commits pequenos e descritivos, com meta de pelo menos dez.
 
