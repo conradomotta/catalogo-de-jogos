@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { listarJogos } from '../controllers/jogos.controller.js';
+import { jogosController } from '../controllers/jogos.controller.js';
 
 const router = Router();
 
-router.get('/', listarJogos);
+router.get('/', jogosController.listar);
 
 export default router;

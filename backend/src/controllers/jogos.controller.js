@@ -1,6 +1,8 @@
-import { listarJogos as listarJogosDoService } from '../services/jogos.service.js';
+import { jogosService } from '../services/jogos.service.js';
 
-export function listarJogos(req, res) {
-    const jogos = listarJogosDoService();
-    res.status(200).json(jogos);
+export const jogosController = {
+    listar(req, res) {
+        const jogos = jogosService.listar(); // O controller recebe a lista.
+        res.status(200).json(jogos);          // O navegador recebe o JSON.
+    },
 };
