@@ -5,3 +5,7 @@ export function listarTodos() {
     return consulta.all();
 }
 
+export function inserirJogo({ titulo, categoria, plataforma, criado_em}) {
+    const consulta = db.prepare("INSERT INTO jogos (titulo, categoria, plataforma, criado_em) VALUES (?, ?, ?, ?)");
+    return consulta.run(titulo, categoria, plataforma, criado_em);
+}
