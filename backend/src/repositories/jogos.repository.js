@@ -14,5 +14,10 @@ export const jogosRepository = {
     buscarPorId(id) {
         const consulta = db.prepare("SELECT * FROM jogos WHERE id = ?");
         return consulta.get(id);
-    }
+    },
+
+    atualizar(id, { titulo, categoria, plataforma, capa_url }) {
+        const consulta = db.prepare("UPDATE jogos SET titulo = ?, categoria = ?, plataforma = ?, capa_url = ? WHERE id = ?")
+        return consulta.run(titulo, categoria, plataforma, capa_url, id);
+    },
 };

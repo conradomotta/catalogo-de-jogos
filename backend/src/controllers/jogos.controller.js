@@ -15,4 +15,9 @@ export const jogosController = {
         const jogo = jogosService.buscarPorId(req.params.id);
         res.status(200).json(jogo);
     },
+
+    atualizar(req, res) {
+        jogosService.atualizar(req.params.id, req.body);
+        res.status(204).end();
+    },
 };

@@ -40,9 +40,32 @@ export const jogosService = {
         if (!jogo) {
             throw new ErroNaoEncontrado("Jogo não encontrado.");
         }
-
+    
     return jogo;
 
+    },
+    
+    atualizar(id, { titulo, categoria, plataforma, capa_url = null } = {}) {
+        const jogo = jogosService.buscarPorId(id);
+
+        if (typeof titulo !== 'string' || titulo.trim() === '') {
+            throw new ErroDeValidacao('Informe o título do jogo.');
+        }
+
+        if (typeof categoria !== 'string' || categoria.trim() === '') {
+            throw new ErroDeValidacao('Informe a categoria do jogo.');
+        }
+
+        if (typeof plataforma !== 'string' || plataforma.trim() === '') {
+            throw new ErroDeValidacao('Informe a plataforma do jogo.');
+        }   
+
+    return jogosRepository.atualizar(jogo.id, {
+        titulo: titulo.trim(),
+        categoria: categoria.trim(),
+        plataforma: plataforma.trim(),
+        capa_url,
+        });
     },
 };
 
