@@ -67,5 +67,11 @@ export const jogosService = {
         capa_url,
         });
     },
+
+    remover(id) {
+        const jogo = jogosService.buscarPorId(id);
+        jogosRepository.remover(jogo.id);
+        return jogo.id;
+    },
 };
 

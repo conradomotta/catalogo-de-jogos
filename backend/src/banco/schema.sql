@@ -16,11 +16,11 @@ CREATE TABLE IF NOT EXISTS usuarios (
 );
 
 CREATE TABLE IF NOT EXISTS usuarios_jogos (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
     usuario_id  INTEGER NOT NULL REFERENCES usuarios(id),
     jogo_id     INTEGER NOT NULL REFERENCES jogos(id),
     status      TEXT    NOT NULL DEFAULT 'quero_jogar',
-    nota        REAL,
-    PRIMARY KEY (usuario_id, jogo_id)
+    nota        REAL
 );
 
 

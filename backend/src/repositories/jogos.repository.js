@@ -17,7 +17,11 @@ export const jogosRepository = {
     },
 
     atualizar(id, { titulo, categoria, plataforma, capa_url }) {
-        const consulta = db.prepare("UPDATE jogos SET titulo = ?, categoria = ?, plataforma = ?, capa_url = ? WHERE id = ?")
-        return consulta.run(titulo, categoria, plataforma, capa_url, id);
+        return db.prepare("UPDATE jogos SET titulo = ?, categoria = ?, plataforma = ?, capa_url = ? WHERE id = ?").run(titulo, categoria, plataforma, capa_url, id);
+    },
+    
+    remover(id) {
+        const consulta = db.prepare("DELETE FROM jogos WHERE id = ?");
+        return consulta.run(id);
     },
 };
