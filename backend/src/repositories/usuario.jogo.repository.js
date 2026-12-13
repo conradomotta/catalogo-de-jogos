@@ -2,8 +2,13 @@ import db from '../banco/conexao.js';
 
 export const usuarioJogoRepository = {
     criar(usuarioId, jogoId) {
-        return db.prepare('INSERT INTO usuarios_jogos (usuario_id, jogo_id) VALUES (?, ?)')
+        return db.prepare('INSERT INTO usuarios_jogos (usuario_id, jogo_id) VALUES (?, ?) ON CONFLICT(usuario_id, jogo_id) DO NOTHING')
         .run(usuarioId, jogoId);
+    },
+
+    buscarVinculo(usuarioId, jogoId) {
+        return db.prepare('SELECT id FROM usuarios_jogos WHERE usuario_id = ? AND jogo_id = ?')
+        .get(usuarioId, jogoId);
     },
 
     listarPorUsuario(usuarioId) {

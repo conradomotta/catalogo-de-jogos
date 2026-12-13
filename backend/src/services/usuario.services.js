@@ -1,5 +1,6 @@
-import { ErroDaAplicacao, ErroDeValidacao, ErroNaoEncontrado } from "../erros/erros.js";
+import { ErroDeConflito, ErroDeValidacao, ErroNaoEncontrado } from "../erros/erros.js";
 import { usuarioRepository } from "../repositories/usuario.repository.js";
+
 
 function cpfValido(cpf) {
     if (!/^\d{11}$/.test(cpf) || /^(\d)\1{10}$/.test(cpf)) {
@@ -41,7 +42,7 @@ export const usuarioService = {
             }
 
             if (usuarioRepository.buscarPorCpf(cpfLimpo)) {
-                throw new ErroDaAplicacao('CPF já cadastrado.', 409)
+                throw new ErroDeConflito('CPF já cadastrado.');
             }
 
         const resultado = usuarioRepository.criar({

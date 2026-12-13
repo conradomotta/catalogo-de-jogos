@@ -18,3 +18,8 @@ export class ErroNaoEncontrado extends ErroDaAplicacao {
     }
 }
 
+export class ErroDeConflito extends ErroDaAplicacao {
+    constructor(mensagem) {
+        super(mensagem, 409);
+    }
+}
