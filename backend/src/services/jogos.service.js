@@ -20,12 +20,14 @@ export const jogosService = {
     
     const criado_em = new Date().toISOString() // gera a data de cadastro
 
-    return jogosRepository.criar({
-        titulo: titulo.trim(),
-        categoria: categoria.trim(),
-        plataforma: plataforma.trim(),
-        criado_em,
+    
+        const resultado = jogosRepository.criar({
+            titulo: titulo.trim(),
+            categoria: categoria.trim(),
+            plataforma: plataforma.trim(),
+            criado_em,
         });
+        return jogosService.buscarPorId(resultado.lastInsertRowid);
     },
 
     buscarPorId(id) {

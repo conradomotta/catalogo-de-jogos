@@ -8,7 +8,7 @@ export const jogosController = {
     
     criar(req, res) {
         // req.body vai trazer os dados que o cliente enviou
-        res.status(201).json({ id: jogosService.criar(req.body).lastInsertRowid });
+        res.status(201).json(jogosService.criar(req.body));
     },
     
     buscarPorId(req, res) {
@@ -21,7 +21,7 @@ export const jogosController = {
     },
 
     remover(req, res) {
-        const idRemovido = jogosService.remover(req.params.id);
-        res.status(200).json({id: idRemovido});
+        jogosService.remover(req.params.id);
+        res.status(204).end();
     } 
 };
