@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS usuarios_jogos (
     usuario_id  INTEGER NOT NULL REFERENCES usuarios(id),
     jogo_id     INTEGER NOT NULL REFERENCES jogos(id),
     status      TEXT    NOT NULL DEFAULT 'quero_jogar',
-    nota        REAL
+    nota        REAL,
+    UNIQUE      (usuario_id, jogo_id)
 );
 
 
