@@ -1,0 +1,5 @@
+name: Local
+variables:
+  - name: jogoId
+    value: ""
+    description: ""
