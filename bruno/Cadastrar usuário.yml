@@ -1,0 +1,25 @@
+info:
+  name: Cadastrar usuário
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: http://localhost:3000/usuarios
+  body:
+    type: json
+    data: |-
+      {
+        "nome": "Usuário de teste",
+        "dataNascimento": "2000-01-01",
+        "cpf": "529.982.247-25",
+        "genero": "outro"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

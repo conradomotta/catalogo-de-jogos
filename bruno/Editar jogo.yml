@@ -10,9 +10,9 @@ http:
     type: json
     data: |-
       {
-        "titulo": "Teste Bruno",
-        "categoria": "Acao",
-        "plataforma": "Xbox"
+        "titulo": "Teste Bruno - ID 10",
+        "categoria": "Aventura",
+        "plataforma": "PC"
       }
   auth: inherit
 

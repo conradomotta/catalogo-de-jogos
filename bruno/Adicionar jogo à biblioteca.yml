@@ -1,0 +1,22 @@
+info:
+  name: Adicionar jogo à biblioteca
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: http://localhost:3000/usuarios/{{usuarioId}}/jogos
+  body:
+    type: json
+    data: |-
+      {
+          "jogo_id": {{jogoId}}
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

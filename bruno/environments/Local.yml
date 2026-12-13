@@ -1,5 +1,8 @@
 name: Local
 variables:
   - name: jogoId
-    value: ""
+    value: "5"
+    description: ""
+  - name: usuarioId
+    value: "1"
     description: ""
