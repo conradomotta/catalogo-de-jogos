@@ -1,0 +1,68 @@
+@media (max-width: 1080px) {
+    .limite { width: 93%; }
+    .cabecalho { gap: 25px; }
+    .perfil span:nth-child(2) { display: none; }
+    nav { gap: 20px; }
+    .grade { gap: 16px; }
+    .chamada p { max-width: 320px; }
+}
+@media (max-width: 850px) {
+    .cabecalho { flex-wrap: wrap; height: auto; gap: 0 20px; padding-top: 14px; }
+    nav { order: 4; width: 100%; height: 55px; gap: 30px; }
+    .busca { width: 38%; }
+    .perfil { margin-left: 0; gap: 4px; }
+    .grade { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .destaque { min-height: 290px; }
+    .montanha { object-position: 67% 50%; }
+    .destaque::after { background: linear-gradient(90deg,#100c25f2,#130c2baa 40%,transparent 82%),linear-gradient(transparent 50%,#080618aa); }
+    .chamada { max-width: 65%; }
+    .chamada p { font-size: 15px; }
+    .linha { gap: 7px; }
+    .linha button { padding: 0 12px; }
+    .paginacao { right: 18px; bottom: 37px; }
+    .paginacao .ponto { display: none; }
+}
+@media (max-width: 630px) {
+    .limite { width: calc(100% - 32px); }
+    main { padding-top: 18px; }
+    .marca { font-size: 20px; gap: 6px; }
+    .marca img { width: 29px; }
+    .cabecalho { gap: 0 12px; }
+    .perfil > svg { display: none; }
+    .busca { flex: 1; width: auto; min-width: 0; gap: 4px; padding: 0 8px; height: 37px; }
+    .busca input { font-size: 13px; }
+    .busca svg { width: 15px; }
+    nav { justify-content: space-around; gap: 10px; height: 52px; }
+    .destaque { align-items: flex-end; margin-bottom: 24px; min-height: 350px; border-radius: 16px; }
+    .destaque .capa { height: 100%; width: 100%; }
+    .destaque .montanha { object-position: 78% center; height: 78%; }
+    .destaque .arte { width: max(100%, 620px); left: 50%; transform: translate(-50%,-50%) scale(1.02); }
+    .destaque::after { background: linear-gradient(0deg,#120f22 0%,#120f22 23%,#120f2288 56%, transparent 84%); }
+    .chamada { max-width: 100%; padding: 22px 18px; }
+    .selo { font-size: 10px; letter-spacing: 1px; color: white; text-shadow: 0 1px 5px black; }
+    h1 { font-size: 39px; margin: 7px 0; }
+    .chamada p { font-size: 14px; min-height: 42px; }
+    .linha { margin-top: 18px; }
+    .linha button { font-size: 13px; padding: 0 10px; min-height: 40px; gap: 5px; }
+    .paginacao { bottom: auto; top: 13px; right: 13px; gap: 7px; }
+    .paginacao button:first-child, .paginacao button:last-child { margin: 0; }
+    .barra { flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .barra h2 { width: 100%; font-size: 24px; margin-bottom: 5px; }
+    .barra button { flex: 1; min-height: 40px; }
+    .abas { gap: 3px; }
+    .abas button { font-size: 12px; padding: 8px; }
+    .grade { grid-template-columns: 1fr; }
+    .painel { padding: 24px 18px; }
+    .painel .quadro { margin: -24px -18px 18px; }
+    .dupla { gap: 8px; }
+}
+@media (max-width: 370px) {
+    .linha button { font-size: 12px; padding: 0 8px; }
+    .linha button svg { width: 14px; }
+    .chamada { padding-inline: 12px; }
+    .barra button { padding-inline: 10px; }
+    .dupla { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::after, *::before { transition: none !important; animation: none !important; }
+}

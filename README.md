@@ -1,4 +1,6 @@
-# Catálogo de Jogos (Estilo Steam)
+# Playdeck — Catálogo de Jogos
+
+![Playdeck com os seis jogos do ambiente de desenvolvimento](frontend/docs/playdeck.jpg)
 
 Projeto do módulo 1 da FPA Labs. O catálogo reúne os jogos disponíveis para todos os usuários. Cada usuário pode adicionar jogos à sua biblioteca pessoal e consultar sua coleção pelo ID, sem login.
 
@@ -22,7 +24,7 @@ npm run popular
 npm run dev
 ```
 
-O SQLite cria o arquivo `backend/src/banco/catalogo.db` na primeira execução. O comando `npm run popular` adiciona Hades, Celeste e Stardew Valley. Pode ser repetido sem duplicar títulos nem sobrescrever edições.
+O SQLite cria o arquivo `backend/src/banco/catalogo.db` na primeira execução. O comando `npm run popular` prepara 20 jogos de exemplo, incluindo PokeAlliance, Hades e Celeste. Pode ser repetido sem duplicar títulos nem sobrescrever edições.
 
 Com o servidor em execução, abra [a lista de jogos](http://localhost:3000/jogos) ou execute em outro terminal:
 
@@ -31,6 +33,43 @@ curl -i http://localhost:3000/jogos
 ```
 
 A resposta esperada é `200 OK` com uma lista de jogos em JSON.
+
+## Como executar o Playdeck
+
+Mantenha a API ligada. Em **outro terminal**, comece na raiz do repositório.
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Abra [localhost:5173](http://localhost:5173) ou o endereço exibido pelo Vite. Nas próximas execuções basta iniciar o backend e o frontend com `npm run dev` nas respectivas pastas. Use `npm run build` no frontend para gerar a versão de produção e `npm run preview` para testá-la com a API ligada.
+
+Por padrão, o Vite encaminha `/api` para `http://localhost:3000`. Para usar outro servidor Express, copie `frontend/.env.example` para `frontend/.env`, ajuste `API_TARGET` e reinicie o Vite. Uma hospedagem estática do diretório `dist` também precisa encaminhar `/api` ao backend.
+
+### Roteiro de teste
+
+1. Clique no avatar e crie um perfil com dados fictícios de teste ou use o ID de um perfil já cadastrado. O projeto não tem autenticação. O navegador guarda apenas o ID selecionado.
+2. Clique em **Novo jogo** e cadastre um título de teste. Use a busca para encontrá-lo. O menu de três pontos permite editar o jogo e informar uma URL de capa.
+3. Use o marcador sobre a capa para adicionar o jogo à biblioteca. Abra **Minha biblioteca**, clique no status e salve uma nota entre 0 e 10 ou deixe o campo vazio para ficar sem nota.
+4. Recarregue a página e consulte a biblioteca. Use o filtro de status para encontrar o jogo.
+5. Em **Opções**, remova o jogo da biblioteca. Confirme que ele continua no catálogo. Exclua apenas o jogo de teste do catálogo quando ele não estiver em nenhuma biblioteca.
+
+### Estrutura do frontend
+
+| Local em `frontend/src` | Responsabilidade |
+|---|---|
+| `App.jsx` | Navegação, carregamento e mensagens |
+| `pages/Colecao.jsx` | Busca, filtros e ordenação do catálogo e da biblioteca |
+| `components/` | Cabeçalho, destaque, cartões, capas, janelas e formulários |
+| `hooks/usePlaydeck.js` | Perfil selecionado, estado dos jogos e operações da interface |
+| `services/api.js` | Requisições HTTP e tratamento das respostas, inclusive 204 sem corpo |
+| `styles/` | Aparência e adaptação para telas menores |
+
+As ilustrações locais foram geradas para o projeto. A captura mostra o banco de desenvolvimento com seis jogos. Um banco novo recebe 20 jogos de exemplo com `npm run popular`. Os ícones são da biblioteca Lucide.
+
+Para jogos sem descrição local, o navegador consulta a [Wikipédia em português](https://pt.wikipedia.org/) pelo título. A imagem do artigo e um trecho do texto aparecem quando disponíveis. A URL informada em **Editar jogo** tem prioridade. Sem conexão com a Wikipédia ou sem imagem, o cartão mantém o ícone padrão se não houver outra capa. Os resultados ficam em memória até a página ser recarregada e não alteram o SQLite.
 
 ## Rotas disponíveis
 
@@ -74,5 +113,5 @@ A tabela `usuarios_jogos` relaciona `usuarios` e `jogos`. Cada vínculo tem ID p
 - [x] Preparar dados de exemplo e requisições no Bruno
 - [x] Atualizar status e nota pela API
 - [x] Remover um vínculo sem excluir o jogo do catálogo
-- [ ] Criar a interface com React e Vite e integrá-la à API
+- [x] Criar a interface com React e Vite e integrá-la à API
 - [ ] Testar a instalação completa a partir de um clone novo

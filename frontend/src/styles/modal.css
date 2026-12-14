@@ -1,0 +1,28 @@
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+    padding: 0; width: min(460px,94vw); border-radius: 20px;
+    border: 1px solid #383644; background: var(--painel); color: inherit;
+    max-height: 92dvh; box-shadow: 0 28px 100px #0009;
+}
+dialog::backdrop { background: #05050bd1; backdrop-filter: blur(7px); }
+.painel { padding: 30px; position: relative; overflow-wrap: anywhere; }
+.painel h2 { font-size: 24px; margin: 0 34px 22px 0; }
+.fechar { position: absolute; top: 18px; right: 18px; z-index: 1; }
+.painel .quadro { margin: -30px -30px 25px; }
+fieldset { min-width: 0; padding: 0; border: 0; display: grid; gap: 17px; }
+fieldset button { min-height: 40px; }
+fieldset p { font-size: 15px; color: #c2c1d0; line-height: 1.5; }
+fieldset p small { display: block; margin-top: 8px; }
+fieldset p a { color: var(--lilas); }
+label { display: grid; gap: 8px; font-size: 14px; font-weight: 600; min-width: 0; }
+label input, select {
+    font: inherit; font-size: 14px; font-weight: 400; min-width: 0; width: 100%; height: 44px;
+    padding: 0 12px; background-color: #101017; border: 1px solid #3c3949; border-radius: 9px;
+}
+.dupla { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.vermelho { color: #ff939e; }
+.vermelho:hover { color: #ff5c70; }
+.falha, .atual { background: #33264a; padding: 12px; border-radius: 8px; }
+.falha { color: #ffabb6; background: #45242c; }
+.perigo { background: #bd304b; }
+.perigo:hover { color: white; background: #d73352; }
