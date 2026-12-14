@@ -11,6 +11,15 @@ export const usuarioJogoRepository = {
         .get(usuarioId, jogoId);
     },
 
+    atualizar(id, { status, nota}) {
+        return db.prepare('UPDATE usuarios_jogos SET status = ?, nota = ? WHERE id = ?')
+        .run(status, nota, id);
+    },
+
+    remover(id) {
+        return db.prepare('DELETE FROM usuarios_jogos WHERE id = ?').run(id);
+    },
+
     listarPorUsuario(usuarioId) {
         return db.prepare(`SELECT
                 uj.id AS vinculo_id,

@@ -1,14 +1,22 @@
 import { usuarioJogoService } from '../services/usuario.jogo.services.js';
 
 export const usuarioJogoController = {
-    criar(req, res) {
-        const vinculo = usuarioJogoService.criar(req.params.id, req.body?.jogo_id);
 
-        res.status(201).json(vinculo);
+    criar(req, res) {
+        res.status(201).json(usuarioJogoService.criar(req.params.id, req.body?.jogo_id));
     },
 
     listar(req, res) {
-        const jogos = usuarioJogoService.listarPorUsuario(req.params.id);
-        res.json(jogos);
+        res.json(usuarioJogoService.listarPorUsuario(req.params.id));
+    },
+
+    atualizar(req, res) {
+        usuarioJogoService.atualizar(req.params.id, req.params.jogoId, req.body);
+        res.status(204).end()
+    },
+
+    remover(req, res) {
+        usuarioJogoService.remover(req.params.id, req.params.jogoId);
+        res.status(204).end();
     },
 };
