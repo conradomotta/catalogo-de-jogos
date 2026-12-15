@@ -14,7 +14,7 @@ export default function Cabecalho({ usuario, mostrar, biblioteca, navegar, busca
             </nav>
             <div className="busca">
                 <Search />
-                <input aria-label="Buscar jogos" placeholder="Buscar jogos..." value={busca}
+                <input name="busca" aria-label="Buscar jogos" placeholder="Buscar jogos..." value={busca}
                     onChange={e => pesquisar(e.target.value)} onKeyDown={e => e.key === 'Escape' && pesquisar('')} />
                 {busca && <button aria-label="Limpar busca" onClick={() => pesquisar('')}><X /></button>}
             </div>

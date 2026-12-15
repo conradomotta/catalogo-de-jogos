@@ -11,7 +11,7 @@ export const usuarioJogoService = {
 
         const resultado = usuarioJogoRepository.criar(usuario.id, jogo.id);
 
-        // changes === 0 é pq tem duplicata e ignora pois o vinculo ja existe (ON CONFLICT)
+
         if (resultado.changes === 0 ) {
             throw new ErroDeConflito('Este jogo já está na biblioteca do usuário.');
         }

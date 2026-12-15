@@ -1,7 +1,7 @@
 import { ErroDeValidacao, ErroNaoEncontrado } from '../erros/erros.js';
 import { jogosRepository } from '../repositories/jogos.repository.js';
 
-// Chama o repositório e devolve a lista
+
 export const jogosService = {
     listar() {
         return jogosRepository.listar();

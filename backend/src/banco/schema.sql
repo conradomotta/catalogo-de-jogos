@@ -24,6 +24,3 @@ CREATE TABLE IF NOT EXISTS usuarios_jogos (
     UNIQUE      (usuario_id, jogo_id)
 );
 
-
--- caso eu queira adicionar mais uma coluna posteriormente posso utilizar
--- ALTER TABLE jogos ADD COLUMN adquirir TEXT NOT NULL DEFAULT 'nao'; OU EMIGRATION

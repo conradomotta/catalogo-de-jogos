@@ -7,7 +7,6 @@ export const jogosController = {
     },
     
     criar(req, res) {
-        // req.body vai trazer os dados que o cliente enviou
         res.status(201).json(jogosService.criar(req.body));
     },
     
