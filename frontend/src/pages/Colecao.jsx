@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Plus, SlidersHorizontal, LibraryBig, SearchX, X } from 'lucide-react';
 import { normalizar, categoria, estados } from '../jogos';
 import Cartao from '../components/Cartao';
+import Filtro from '../components/Filtro';
 
 export default function Colecao({ jogos, biblioteca, busca, limparBusca, catalogo, mostrar, enviar, salvando }) {
     const [aberto, abrir] = useState(false);
@@ -45,17 +46,17 @@ export default function Colecao({ jogos, biblioteca, busca, limparBusca, catalog
                 <button key={chave} aria-pressed={status === chave} onClick={() => filtrarStatus(chave)}>{nome}</button>)}
         </div>}
         {aberto && <div className="filtros">
-            <select aria-label="Categoria" value={genero} onChange={e => filtrarGenero(e.target.value)}>
+            <Filtro nome="Categoria" valor={genero} selecionar={filtrarGenero}>
                 <option value="">Todas as categorias</option>{opcoes(base.map(j => categoria(j.categoria)))}
-            </select>
-            <select aria-label="Plataforma" value={plataforma} onChange={e => filtrarPlataforma(e.target.value)}>
+            </Filtro>
+            <Filtro nome="Plataforma" valor={plataforma} selecionar={filtrarPlataforma}>
                 <option value="">Todas as plataformas</option>{opcoes(base.map(j => j.plataforma))}
-            </select>
-            <select aria-label="Ordenar por" value={ordem} onChange={e => ordenar(e.target.value)}>
+            </Filtro>
+            <Filtro nome="Ordenar por" valor={ordem} selecionar={ordenar}>
                 <option value="">Ordem padrão</option><option value="titulo">Título (A–Z)</option>
                 <option value="recentes">Mais recentes</option>
                 {biblioteca && <option value="nota">Maior nota</option>}
-            </select>
+            </Filtro>
             <button onClick={limpar}><X />Limpar filtros</button>
         </div>}
         <div className="grade">

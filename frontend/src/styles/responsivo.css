@@ -56,9 +56,22 @@
     .painel .quadro { margin: -24px -18px 18px; }
     .dupla { gap: 8px; }
 }
+.filtro-movel { display: none; }
 @media (max-width: 480px) {
     .filtros { display: grid; grid-template-columns: minmax(0, 1fr); }
     .filtros button { min-height: 44px; }
+    .filtros select { display: none; }
+    .filtro-movel { display: block; background: var(--painel); border: 1px solid #3c3949; border-radius: 10px; }
+    .filtro-movel summary, .filtro-movel button {
+        display: flex; align-items: center; justify-content: space-between;
+        width: 100%; min-height: 44px; padding: 8px 12px; font-size: 14px;
+        cursor: pointer; text-align: left; overflow-wrap: anywhere;
+    }
+    .filtro-movel summary::-webkit-details-marker { display: none; }
+    .filtro-movel[open] summary svg { transform: rotate(180deg); }
+    .filtro-movel div { max-height: 40vh; overflow-y: auto; border-top: 1px solid var(--borda); }
+    .filtro-movel button[aria-pressed=true] { background: #33264a; color: #e2d6ff; }
+    .filtro-movel button:focus-visible { outline-offset: -3px; }
 }
 @media (max-width: 370px) {
     .linha button { font-size: 12px; padding: 0 8px; }
