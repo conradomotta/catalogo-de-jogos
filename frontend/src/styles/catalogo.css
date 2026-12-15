@@ -71,6 +71,19 @@ small { font-size: 14px; font-weight: 600; background: #2a2242; color: var(--lil
 .concluido { color: #7bdfbf; }
 .jogando { color: #8fcfff; }
 .filtros, .abas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
-.filtros select { flex: 1; min-width: 160px; }
+.filtros { align-items: flex-start; }
+.filtros > button { min-height: 44px; }
+.filtro summary svg { flex-shrink: 0; }
+.filtro { flex: 1 1 180px; min-width: 0; background: var(--painel); border: 1px solid #3c3949; border-radius: 10px; }
+.filtro summary, .filtro button {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; min-height: 44px; padding: 8px 12px; font-size: 14px;
+    cursor: pointer; text-align: left; overflow-wrap: anywhere;
+}
+.filtro summary::-webkit-details-marker { display: none; }
+.filtro[open] summary svg { transform: rotate(180deg); }
+.filtro div { max-height: 40vh; overflow-y: auto; border-top: 1px solid var(--borda); }
+.filtro button[aria-pressed=true] { background: #33264a; color: #e2d6ff; }
+.filtro button:focus-visible { outline-offset: -3px; }
 .abas button { padding: 9px 13px; border-radius: 9px; color: var(--suave); }
 .abas [aria-pressed=true] { background: #312549; color: #d5c3ff; }

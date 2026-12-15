@@ -14,18 +14,13 @@ export default function Filtro({ nome, valor, selecionar, children }) {
         painel.current.querySelector('summary').focus();
     }
 
-    return <>
-        <select aria-label={nome} value={valor} onChange={e => selecionar(e.target.value)}>
-            {children}
-        </select>
-        <details className="filtro-movel" name="filtros" ref={painel}
-            onKeyDown={e => { if (e.key === 'Escape') fechar(); }}>
-            <summary aria-label={nome + ': ' + atual.texto}>{atual.texto}<ChevronDown /></summary>
-            <div role="group" aria-label={nome}>
-                {opcoes.map(({ chave, texto }) =>
-                    <button type="button" key={chave} aria-pressed={chave === valor}
-                        onClick={() => { selecionar(chave); fechar(); }}>{texto}</button>)}
-            </div>
-        </details>
-    </>;
+    return <details className="filtro" name="filtros" ref={painel}
+        onKeyDown={e => { if (e.key === 'Escape') fechar(); }}>
+        <summary aria-label={nome + ': ' + atual.texto}>{atual.texto}<ChevronDown /></summary>
+        <div role="group" aria-label={nome}>
+            {opcoes.map(({ chave, texto }) =>
+                <button type="button" key={chave} aria-pressed={chave === valor}
+                    onClick={() => { selecionar(chave); fechar(); }}>{texto}</button>)}
+        </div>
+    </details>;
 }
