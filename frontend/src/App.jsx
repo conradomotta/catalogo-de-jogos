@@ -8,12 +8,13 @@ import Modal from './components/Modal';
 
 export default function App() {
     const app = usePlaydeck();
-    const [biblioteca, mudar] = useState(false);
+    const [biblioteca, mudar] = useState(() => localStorage.getItem('playdeck.tela') === 'biblioteca');
     const [busca, pesquisar] = useState('');
     const { jogos, usuario, mostrar, enviar, salvando, carregando, erro, aviso, atualizar } = app;
 
     function navegar(pagina) {
         mudar(pagina);
+        localStorage.setItem('playdeck.tela', pagina ? 'biblioteca' : 'catalogo');
         pesquisar('');
         window.scrollTo(0, 0);
     }
