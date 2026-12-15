@@ -83,6 +83,19 @@ Nos caminhos que começam com `/usuarios`, `:id` identifica o usuário e `:jogoI
 | PUT | `/usuarios/:id/jogos/:jogoId` | Atualizar status e nota na biblioteca | 204 |
 | DELETE | `/usuarios/:id/jogos/:jogoId` | Remover o jogo apenas da biblioteca do usuário | 204 |
 
+<details>
+<summary>Como testar a API pelo Bruno (opcional)</summary>
+
+O Bruno permite enviar pedidos diretamente ao servidor. Para este teste, basta manter o backend da etapa 2 em execução.
+
+1. Abra o Bruno, clique em **Open Collection** e selecione a pasta `bruno` do projeto. Ela contém as requisições prontas para testar.
+2. Selecione o ambiente **Local**.
+3. Abra **Listar jogos** e clique em **Send**. Você verá o código `200 OK` e a lista de jogos.
+
+Para testar a biblioteca, cadastre um usuário e copie o ID recebido para `usuarioId` no ambiente **Local**. Em `jogoId`, informe o ID de um jogo da lista. Salve o ambiente e execute **Adicionar jogo à biblioteca**. Depois, confira o resultado em **Listar biblioteca do usuário**.
+
+</details>
+
 ## Decisões técnicas
 
 - **Interface com React.** O catálogo e a biblioteca usam os mesmos componentes de cartões e filtros. Assim, uma melhoria nos filtros aparece nas duas telas. O Vite inicia o site durante o desenvolvimento.
